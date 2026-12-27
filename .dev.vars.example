@@ -1,0 +1,45 @@
+# Copy to .dev.vars for local development (gitignored), or set each value as a
+# Cloudflare secret with: wrangler secret put <NAME> --env test
+#                         wrangler secret put <NAME> --env production
+# NEVER put a real key in this file, in git, in logs, or in test fixtures.
+# Generate random secrets locally with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+# --- Provider API keys ------------------------------------------------------
+ALCHEMY_API_KEY=
+TRONGRID_API_KEY=
+
+# --- Public receiving addresses (public keys only, NEVER private keys) ------
+# One EVM address used for BOTH Ethereum and BSC, EIP-55 checksummed.
+RECEIVING_ADDRESS_EVM=
+# One TRON address, Base58Check (starts with T).
+RECEIVING_ADDRESS_TRON=
+
+# --- Testnet receiving addresses (for --env test) ---------------------------
+TEST_RECEIVING_ADDRESS_EVM=
+TEST_RECEIVING_ADDRESS_TRON=
+
+# --- Testnet token contracts (for --env test; verify on official faucets) ----
+TEST_ETH_USDT_CONTRACT=
+TEST_ETH_USDC_CONTRACT=
+TEST_ETH_PYUSD_CONTRACT=
+TEST_BSC_USDT_CONTRACT=
+TEST_BSC_USDC_CONTRACT=
+TEST_TRON_USDT_CONTRACT=
+
+# --- Website integration ----------------------------------------------------
+WEBSITE_API_KEY=
+WEBHOOK_SIGNING_SECRET=
+WEBSITE_WEBHOOK_URL=
+
+# --- Cloudflare Access (admin JWT verification by the Worker) ---------------
+# e.g. https://your-team.cloudflareaccess.com
+ACCESS_TEAM_DOMAIN=
+ACCESS_POLICY_AUD=
+
+# --- Alerting ---------------------------------------------------------------
+ALERT_WEBHOOK_URL=
+
+# --- Production safety gate -------------------------------------------------
+# Set to true ONLY after verifying all six mainnet contracts against issuer
+# sources AND reading decimals() on-chain. Leave empty in test.
+CONFIRM_MAINNET_CONTRACTS=

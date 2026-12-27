@@ -1,0 +1,66 @@
+name = "stablecoin-checkout"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[observability]
+enabled = true
+
+[triggers]
+crons = ["* * * * *"]
+
+# ---------------------------------------------------------------------------
+# Test environment (Sepolia, BSC testnet, TRON Nile)
+# ---------------------------------------------------------------------------
+[env.test]
+name = "stablecoin-checkout-test"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[env.test.assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[env.test.d1_databases]]
+binding = "DB"
+database_name = "stablecoin-checkout-test"
+database_id = "REPLACE_WITH_TEST_D1_ID"
+migrations_dir = "migrations"
+
+[env.test.vars]
+ENVIRONMENT = "test"
+MAX_REQUESTS_PER_RUN = "48"
+ALERT_STALE_MINUTES = "10"
+
+[env.test.triggers]
+crons = ["* * * * *"]
+
+# ---------------------------------------------------------------------------
+# Production environment (mainnet)
+# ---------------------------------------------------------------------------
+[env.production]
+name = "stablecoin-checkout"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[env.production.assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "stablecoin-checkout-prod"
+database_id = "REPLACE_WITH_PRODUCTION_D1_ID"
+migrations_dir = "migrations"
+
+[env.production.vars]
+ENVIRONMENT = "production"
+MAX_REQUESTS_PER_RUN = "48"
+ALERT_STALE_MINUTES = "10"
+
+[env.production.triggers]
+crons = ["* * * * *"]

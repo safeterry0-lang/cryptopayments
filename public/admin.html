@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Checkout admin</title>
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <main class="admin">
+    <header class="admin-header">
+      <h1>Checkout admin</h1>
+      <div class="header-actions">
+        <span id="refresh-time" class="muted"></span>
+        <button type="button" id="refresh-btn">Refresh</button>
+      </div>
+    </header>
+    <p id="admin-error" class="error hidden" role="alert"></p>
+
+    <section class="card">
+      <h2>Watcher health</h2>
+      <div id="health"></div>
+    </section>
+
+    <section class="card">
+      <h2>Review items</h2>
+      <p class="muted">Transfers that need a manual decision. Resolving does not move funds.</p>
+      <div id="review"></div>
+    </section>
+
+    <section class="card">
+      <h2>Orders</h2>
+      <div id="orders"></div>
+    </section>
+
+    <section class="card">
+      <h2>Webhook outbox</h2>
+      <div id="webhooks"></div>
+    </section>
+
+    <section class="card">
+      <h2>Audit log</h2>
+      <div id="audit"></div>
+    </section>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>

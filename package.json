@@ -1,0 +1,43 @@
+{
+  "name": "stablecoin-checkout",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev --env test",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:node": "VITEST_POOL=node vitest run",
+    "test:watch": "vitest",
+    "build:qr": "node scripts/build-qr.mjs",
+    "db:migrate:test:local": "wrangler d1 migrations apply stablecoin-checkout-test --env test --local",
+    "db:migrate:test:remote": "wrangler d1 migrations apply stablecoin-checkout-test --env test --remote",
+    "db:migrate:prod:remote": "wrangler d1 migrations apply stablecoin-checkout-prod --env production --remote",
+    "deploy:test": "wrangler deploy --env test",
+    "deploy:production": "wrangler deploy --env production",
+    "probe:bsc": "tsx scripts/probe-bsc.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.5.1",
+    "hono": "4.13.28",
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.23.0",
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.19.7",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "qrcode-generator": "2.0.4",
+    "sql.js": "^1.13.0",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "4.1.12",
+    "wrangler": "4.177.0"
+  }
+}

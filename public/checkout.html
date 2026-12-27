@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Stablecoin checkout</title>
+  <link rel="stylesheet" href="/checkout.css">
+</head>
+<body>
+  <main class="checkout" id="app">
+    <header class="checkout-header">
+      <h1>Stablecoin checkout</h1>
+      <p id="status-line" class="status-line" role="status" aria-live="polite">Loading…</p>
+    </header>
+
+    <section id="loading" class="card">
+      <p>Loading order…</p>
+    </section>
+
+    <section id="error" class="card hidden" role="alert">
+      <p id="error-text" class="error-text"></p>
+    </section>
+
+    <section id="chooser" class="card hidden">
+      <h2>Choose coin and network</h2>
+      <div id="pair-list" class="pairs"></div>
+      <p id="chooser-error" class="error-text hidden" role="alert"></p>
+    </section>
+
+    <section id="payment" class="card hidden">
+      <div class="summary">
+        <div class="row"><span>Coin</span><strong id="coin-label"></strong></div>
+        <div class="row"><span>Network</span><strong id="network-label"></strong></div>
+        <div class="row"><span>Price</span><strong id="price-label"></strong></div>
+        <div class="row"><span>Status</span><strong id="payment-status"></strong></div>
+        <div class="row"><span>Time remaining</span><strong id="countdown"></strong></div>
+      </div>
+
+      <div class="amount-block">
+        <span class="label">Send exactly</span>
+        <div class="amount-line">
+          <span id="amount" class="amount"></span>
+          <button type="button" id="copy-amount" class="copy-btn">Copy</button>
+        </div>
+      </div>
+
+      <div class="address-block">
+        <span class="label">To this address</span>
+        <div class="address-line">
+          <code id="address"></code>
+          <button type="button" id="copy-address" class="copy-btn">Copy</button>
+        </div>
+      </div>
+
+      <div id="qr" class="qr-wrap" aria-label="QR code of the receiving address"></div>
+      <p class="qr-note">The QR code contains the receiving address only.</p>
+
+      <ul id="warnings" class="warnings"></ul>
+
+      <button type="button" id="change-choice" class="link-btn hidden">Change coin or network</button>
+    </section>
+
+    <section id="done" class="card hidden">
+      <p id="done-text"></p>
+    </section>
+  </main>
+  <script src="/vendor/qr.js"></script>
+  <script src="/checkout.js"></script>
+</body>
+</html>
